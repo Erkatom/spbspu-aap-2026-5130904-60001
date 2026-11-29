@@ -86,10 +86,10 @@ double ignashev::Polygon::getArea() const
 ignashev::rectangle_t ignashev::Polygon::getFrameRect() const
 {
   const double half = 0.5;
-  double min_x = vertices_.x;
-  double max_x = vertices_.x;
-  double min_y = vertices_.y;
-  double max_y = vertices_.y;
+  double min_x = vertices_[0].x;
+  double max_x = vertices_[0].x;
+  double min_y = vertices_[0].y;
+  double max_y = vertices_[0].y;
 
   for (size_t i = 1; i < count_; ++i)
   {

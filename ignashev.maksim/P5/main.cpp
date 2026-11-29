@@ -36,7 +36,7 @@ namespace
   ignashev::rectangle_t getOverallFrameRect(const ignashev::Shape* const* shapes, size_t count)
   {
     const double half = 0.5;
-    const ignashev::rectangle_t first = shapes->getFrameRect();
+    const ignashev::rectangle_t first = shapes[0]->getFrameRect();
     double min_x = first.pos.x - first.width * half;
     double max_x = first.pos.x + first.width * half;
     double min_y = first.pos.y - first.height * half;
@@ -102,12 +102,12 @@ int main()
     shapes = new ignashev::Rectangle(rect_width, rect_height, rect_pos);
 
     const ignashev::rectangle_t raw_rect{2.0, 8.0, ignashev::point_t{-3.0, 1.0}};
-    shapes = new ignashev::Rectangle(raw_rect);
+    shapes[1] = new ignashev::Rectangle(raw_rect);
 
     const ignashev::point_t tri_a{0.0, 0.0};
     const ignashev::point_t tri_b{4.0, 0.0};
     const ignashev::point_t tri_c{0.0, 3.0};
-    shapes = new ignashev::Triangle(tri_a, tri_b, tri_c);
+    shapes[2] = new ignashev::Triangle(tri_a, tri_b, tri_c);
 
     const size_t poly_size = 4;
     const ignashev::point_t poly_pts[poly_size] = {
@@ -116,7 +116,7 @@ int main()
       {4.0, 4.0},
       {0.0, 4.0}
     };
-    shapes = new ignashev::Polygon(poly_pts, poly_size);
+    shapes[3] = new ignashev::Polygon(poly_pts, poly_size);
   }
   catch (const std::exception& e)
   {
