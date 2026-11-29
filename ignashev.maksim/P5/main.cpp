@@ -95,7 +95,7 @@ int main()
   ignashev::Shape** shapes = nullptr;
   try
   {
-    shapes = new ignashev::Shape* [shapes_count] {};
+    shapes = new ignashev::Shape*[shapes_count]{};
     const double rect_width = 4.0;
     const double rect_height = 6.0;
     const ignashev::point_t rect_pos{1.0, 2.0};
@@ -110,12 +110,7 @@ int main()
     shapes[2] = new ignashev::Triangle(tri_a, tri_b, tri_c);
 
     const size_t poly_size = 4;
-    const ignashev::point_t poly_pts[poly_size] = {
-      {0.0, 0.0},
-      {4.0, 0.0},
-      {4.0, 4.0},
-      {0.0, 4.0}
-    };
+    const ignashev::point_t poly_pts[poly_size] = { { 0.0, 0.0 }, { 4.0, 0.0 }, { 4.0, 4.0 }, { 0.0, 4.0 } };
     shapes[3] = new ignashev::Polygon(poly_pts, poly_size);
   }
   catch (const std::exception& e)
