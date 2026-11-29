@@ -8,13 +8,16 @@
 #include "shape.hpp"
 #include "triangle.hpp"
 
-namespace {
+namespace
+{
   void deleteShapes(ignashev::Shape** shapes, size_t count)
   {
-    if (shapes == nullptr) {
+    if (shapes == nullptr)
+    {
       return;
     }
-    for (size_t i = 0; i < count; ++i) {
+    for (size_t i = 0; i < count; ++i)
+    {
       delete shapes[i];
     }
     delete[] shapes;
@@ -23,7 +26,8 @@ namespace {
   double getTotalArea(const ignashev::Shape* const* shapes, size_t count)
   {
     double total = 0.0;
-    for (size_t i = 0; i < count; ++i) {
+    for (size_t i = 0; i < count; ++i)
+    {
       total += shapes[i]->getArea();
     }
     return total;
@@ -32,13 +36,14 @@ namespace {
   ignashev::rectangle_t getOverallFrameRect(const ignashev::Shape* const* shapes, size_t count)
   {
     const double half = 0.5;
-    const ignashev::rectangle_t first = shapes[0]->getFrameRect();
+    const ignashev::rectangle_t first = shapes->getFrameRect();
     double min_x = first.pos.x - first.width * half;
     double max_x = first.pos.x + first.width * half;
     double min_y = first.pos.y - first.height * half;
     double max_y = first.pos.y + first.height * half;
 
-    for (size_t i = 1; i < count; ++i) {
+    for (size_t i = 1; i < count; ++i)
+    {
       const ignashev::rectangle_t current = shapes[i]->getFrameRect();
       min_x = std::min(min_x, current.pos.x - current.width * half);
       max_x = std::max(max_x, current.pos.x + current.width * half);
@@ -71,7 +76,8 @@ namespace {
 
   void printShapesReport(std::ostream& out, const ignashev::Shape* const* shapes, size_t count)
   {
-    for (size_t i = 0; i < count; ++i) {
+    for (size_t i = 0; i < count; ++i)
+    {
       out << "Shape " << (i + 1) << " area: " << shapes[i]->getArea() << ", frame: ";
       printRect(out, shapes[i]->getFrameRect());
       out << '\n';
@@ -87,18 +93,21 @@ int main()
 {
   const size_t shapes_count = 4;
   ignashev::Shape** shapes = nullptr;
-  try {
-    shapes = new ignashev::Shape*[shapes_count]{};
+  try
+  {
+    shapes = new ignashev::Shape* [shapes_count] {};
+    const double rect_width = 4.0;
+    const double rect_height = 6.0;
     const ignashev::point_t rect_pos{1.0, 2.0};
-    shapes[0] = new ignashev::Rectangle(4.0, 6.0, rect_pos);
+    shapes = new ignashev::Rectangle(rect_width, rect_height, rect_pos);
 
     const ignashev::rectangle_t raw_rect{2.0, 8.0, ignashev::point_t{-3.0, 1.0}};
-    shapes[1] = new ignashev::Rectangle(raw_rect);
+    shapes = new ignashev::Rectangle(raw_rect);
 
     const ignashev::point_t tri_a{0.0, 0.0};
     const ignashev::point_t tri_b{4.0, 0.0};
     const ignashev::point_t tri_c{0.0, 3.0};
-    shapes[2] = new ignashev::Triangle(tri_a, tri_b, tri_c);
+    shapes = new ignashev::Triangle(tri_a, tri_b, tri_c);
 
     const size_t poly_size = 4;
     const ignashev::point_t poly_pts[poly_size] = {
@@ -107,29 +116,36 @@ int main()
       {4.0, 4.0},
       {0.0, 4.0}
     };
-    shapes[3] = new ignashev::Polygon(poly_pts, poly_size);
-  } catch (const std::exception& e) {
+    shapes = new ignashev::Polygon(poly_pts, poly_size);
+  }
+  catch (const std::exception& e)
+  {
     deleteShapes(shapes, shapes_count);
     std::cerr << e.what() << '\n';
-    return 1;
-  }
-
-  ignashev::point_t origin{0.0, 0.0};
-  double factor = 0.0;
-  if (!(std::cin >> origin.x >> origin.y >> factor) || (factor <= 0.0)) {
-    deleteShapes(shapes, shapes_count);
-    std::cerr << "Invalid scaling parameters\n";
     return 1;
   }
 
   std::cout << "Before scaling:\n";
   printShapesReport(std::cout, shapes, shapes_count);
 
-  try {
-    for (size_t i = 0; i < shapes_count; ++i) {
+  ignashev::point_t origin{0.0, 0.0};
+  double factor = 0.0;
+  if (!(std::cin >> origin.x >> origin.y >> factor) || (factor <= 0.0))
+  {
+    deleteShapes(shapes, shapes_count);
+    std::cerr << "Invalid scaling parameters\n";
+    return 1;
+  }
+
+  try
+  {
+    for (size_t i = 0; i < shapes_count; ++i)
+    {
       scaleShapeFromPoint(*shapes[i], origin, factor);
     }
-  } catch (const std::exception& e) {
+  }
+  catch (const std::exception& e)
+  {
     deleteShapes(shapes, shapes_count);
     std::cerr << e.what() << '\n';
     return 1;

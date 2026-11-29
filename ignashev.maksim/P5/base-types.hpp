@@ -1,7 +1,8 @@
 #ifndef BASE_TYPES_HPP
 #define BASE_TYPES_HPP
 
-namespace ignashev {
+namespace ignashev
+{
   struct point_t
   {
     double x;

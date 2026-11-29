@@ -8,7 +8,8 @@ ignashev::Triangle::Triangle(const point_t& a, const point_t& b, const point_t& 
   b_(b),
   c_(c)
 {
-  if (getArea() <= 0.0) {
+  if (getArea() <= 0.0)
+  {
     throw std::invalid_argument("Invalid triangle vertices");
   }
 }
@@ -51,7 +52,8 @@ void ignashev::Triangle::move(double dx, double dy)
 
 void ignashev::Triangle::scale(double factor)
 {
-  if (factor <= 0.0) {
+  if (factor <= 0.0)
+  {
     throw std::invalid_argument("Invalid scale factor");
   }
   const point_t center = getCenter();

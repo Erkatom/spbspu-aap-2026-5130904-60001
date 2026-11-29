@@ -4,7 +4,8 @@
 ignashev::Rectangle::Rectangle(double width, double height, const point_t& pos):
   rect_{width, height, pos}
 {
-  if ((width <= 0.0) || (height <= 0.0)) {
+  if ((width <= 0.0) || (height <= 0.0))
+  {
     throw std::invalid_argument("Invalid rectangle dimensions");
   }
 }
@@ -36,7 +37,8 @@ void ignashev::Rectangle::move(double dx, double dy)
 
 void ignashev::Rectangle::scale(double factor)
 {
-  if (factor <= 0.0) {
+  if (factor <= 0.0)
+  {
     throw std::invalid_argument("Invalid scale factor");
   }
   rect_.width *= factor;

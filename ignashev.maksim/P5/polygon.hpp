@@ -5,7 +5,8 @@
 #include "base-types.hpp"
 #include "shape.hpp"
 
-namespace ignashev {
+namespace ignashev
+{
   class Polygon: public Shape
   {
   public:

@@ -4,7 +4,8 @@
 #include "base-types.hpp"
 #include "shape.hpp"
 
-namespace ignashev {
+namespace ignashev
+{
   class Rectangle: public Shape
   {
   public:

@@ -3,7 +3,8 @@
 
 #include "base-types.hpp"
 
-namespace ignashev {
+namespace ignashev
+{
   class Shape
   {
   public:
