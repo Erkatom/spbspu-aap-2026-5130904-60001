@@ -99,7 +99,7 @@ int main()
     const double rect_width = 4.0;
     const double rect_height = 6.0;
     const ignashev::point_t rect_pos{1.0, 2.0};
-    shapes = new ignashev::Rectangle(rect_width, rect_height, rect_pos);
+    shapes[0] = new ignashev::Rectangle(rect_width, rect_height, rect_pos);
 
     const ignashev::rectangle_t raw_rect{2.0, 8.0, ignashev::point_t{-3.0, 1.0}};
     shapes[1] = new ignashev::Rectangle(raw_rect);
