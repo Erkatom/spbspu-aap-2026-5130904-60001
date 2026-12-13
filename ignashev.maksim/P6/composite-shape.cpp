@@ -81,7 +81,7 @@ void ignashev::CompositeShape::add(size_t index, const Shape& shape)
   {
     throw std::out_of_range("Index out of range");
   }
-  Shape** new_shapes = new Shape*[count_ + 1];
+  Shape** const new_shapes = new Shape*[count_ + 1];
   Shape* copy = nullptr;
   try
   {
@@ -161,7 +161,7 @@ void ignashev::CompositeShape::remove(size_t index)
     clear();
     return;
   }
-  Shape** new_shapes = new Shape*[count_ - 1];
+  Shape** const new_shapes = new Shape*[count_ - 1];
   for (size_t i = 0; i < index; ++i)
   {
     new_shapes[i] = shapes_[i];
