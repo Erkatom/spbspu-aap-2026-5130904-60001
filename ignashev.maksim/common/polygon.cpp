@@ -146,6 +146,11 @@ void ignashev::Polygon::scale(double factor)
   }
 }
 
+ignashev::Shape* ignashev::Polygon::clone() const
+{
+  return new Polygon(*this);
+}
+
 ignashev::point_t ignashev::Polygon::getCenter() const
 {
   double sum_x = 0.0;

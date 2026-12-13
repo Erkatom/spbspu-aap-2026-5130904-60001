@@ -65,6 +65,11 @@ void ignashev::Triangle::scale(double factor)
   c_.y = center.y + (c_.y - center.y) * factor;
 }
 
+ignashev::Shape* ignashev::Triangle::clone() const
+{
+  return new Triangle(*this);
+}
+
 ignashev::point_t ignashev::Triangle::getCenter() const
 {
   const double vertices_count = 3.0;
