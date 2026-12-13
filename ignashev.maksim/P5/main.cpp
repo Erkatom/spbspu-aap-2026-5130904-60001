@@ -2,11 +2,11 @@
 #include <cstddef>
 #include <iostream>
 #include <stdexcept>
-#include "base-types.hpp"
-#include "polygon.hpp"
-#include "rectangle.hpp"
-#include "shape.hpp"
-#include "triangle.hpp"
+#include <base-types.hpp>
+#include <polygon.hpp>
+#include <rectangle.hpp>
+#include <shape.hpp>
+#include <triangle.hpp>
 
 namespace
 {

@@ -44,3 +44,8 @@ void ignashev::Rectangle::scale(double factor)
   rect_.width *= factor;
   rect_.height *= factor;
 }
+
+ignashev::Shape* ignashev::Rectangle::clone() const
+{
+  return new Rectangle(*this);
+}
