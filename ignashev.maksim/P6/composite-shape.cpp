@@ -108,31 +108,27 @@ void ignashev::CompositeShape::add(size_t index, const Shape& shape)
 
 ignashev::Shape& ignashev::CompositeShape::first()
 {
-  return *shapes_[0];
+  return get(0);
 }
 
 const ignashev::Shape& ignashev::CompositeShape::first() const
 {
-  return *shapes_[0];
+  return get(0);
 }
 
 ignashev::Shape& ignashev::CompositeShape::last()
 {
-  return *shapes_[count_ - 1];
+  return get(count_ - 1);
 }
 
 const ignashev::Shape& ignashev::CompositeShape::last() const
 {
-  return *shapes_[count_ - 1];
+  return get(count_ - 1);
 }
 
 ignashev::Shape& ignashev::CompositeShape::at(size_t index)
 {
-  if (index >= count_)
-  {
-    throw std::out_of_range("Index out of range");
-  }
-  return *shapes_[index];
+  return const_cast< Shape& >(static_cast< const CompositeShape& >(*this).at(index));
 }
 
 const ignashev::Shape& ignashev::CompositeShape::at(size_t index) const
@@ -267,7 +263,7 @@ void ignashev::CompositeShape::move(double dx, double dy)
 {
   for (size_t i = 0; i < count_; ++i)
   {
-    shapes_[i]->move(dx, dy);
+    get(i).move(dx, dy);
   }
 }
 
@@ -280,13 +276,13 @@ void ignashev::CompositeShape::scale(double factor)
   const point_t center = getFrameRect().pos;
   for (size_t i = 0; i < count_; ++i)
   {
-    const rectangle_t before = shapes_[i]->getFrameRect();
-    shapes_[i]->move(center);
-    const rectangle_t at_center = shapes_[i]->getFrameRect();
-    shapes_[i]->scale(factor);
+    const rectangle_t before = get(i).getFrameRect();
+    get(i).move(center);
+    const rectangle_t at_center = get(i).getFrameRect();
+    get(i).scale(factor);
     const double dx = (before.pos.x - at_center.pos.x) * factor;
     const double dy = (before.pos.y - at_center.pos.y) * factor;
-    shapes_[i]->move(dx, dy);
+    get(i).move(dx, dy);
   }
 }
 
